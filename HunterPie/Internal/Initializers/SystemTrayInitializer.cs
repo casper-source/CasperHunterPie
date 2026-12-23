@@ -3,7 +3,6 @@ using HunterPie.Domain.Interfaces;
 using HunterPie.Internal.Tray;
 using System;
 using System.Drawing;
-using System.IO;
 using System.Threading.Tasks;
 
 namespace HunterPie.Internal.Initializers;
@@ -17,9 +16,7 @@ internal class SystemTrayInitializer : IInitializer, IDisposable
         TrayService.Initialize(
             "HunterPie",
             "HunterPie",
-            Icon.ExtractAssociatedIcon(
-                Path.Combine(ClientInfo.ClientPath, "HunterPie.exe")
-            )
+            Icon.ExtractAssociatedIcon(ClientInfo.ClientFileName)
         );
 
         return Task.CompletedTask;

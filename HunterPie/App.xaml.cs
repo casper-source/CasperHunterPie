@@ -135,7 +135,7 @@ public partial class App : Application
 
     private void CheckForRunningInstances()
     {
-        Process[] processes = Process.GetProcessesByName("HunterPie")
+        Process[] processes = Process.GetProcessesByName(Process.GetCurrentProcess().ProcessName)
             .Where(p => p.Id != Environment.ProcessId
                     && p.MainModule?.FileName == ClientInfo.ClientFileName)
             .ToArray();
