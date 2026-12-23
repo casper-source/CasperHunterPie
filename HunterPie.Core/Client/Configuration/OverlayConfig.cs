@@ -13,6 +13,7 @@ public class OverlayConfig : ISettings
     public virtual MonsterWidgetConfig BossesWidget { get; set; } = new();
     public virtual AbnormalityTrayConfig AbnormalityTray { get; set; } = new();
     public virtual DamageMeterWidgetConfig DamageMeterWidget { get; set; } = new();
+    public virtual DamageTakenWidgetConfig DamageTakenWidget { get; set; } = new();
     public virtual TelemetricsWidgetConfig DebugWidget { get; set; } = new();
     public virtual WirebugWidgetConfig WirebugWidget { get; set; } = new();
     public virtual ActivitiesWidgetConfig ActivitiesWidget { get; set; } = new();

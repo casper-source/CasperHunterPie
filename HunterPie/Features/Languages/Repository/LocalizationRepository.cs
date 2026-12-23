@@ -93,6 +93,7 @@ internal class LocalizationRepository : ILocalizationRepository
 
         var document = new XmlDocument();
         document.Load(defaultDocument);
+        CasperStrings.AddTo(document);
 
         string selectedLanguageDocument = Path.Combine(ClientInfo.LanguagesPath, ClientConfig.Config.Client.Language);
 

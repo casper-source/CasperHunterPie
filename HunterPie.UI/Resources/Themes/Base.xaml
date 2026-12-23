@@ -199,6 +199,8 @@
            TargetType="{x:Type UserControl}" />
     <Style x:Key="Widgets.DamageMeterV2"
            TargetType="{x:Type UserControl}" />
+    <Style x:Key="Widgets.DamageTaken"
+           TargetType="{x:Type UserControl}" />
     <Style x:Key="Widgets.AbnormalityTray"
            TargetType="{x:Type UserControl}" />
     <Style x:Key="Widgets.Activities"

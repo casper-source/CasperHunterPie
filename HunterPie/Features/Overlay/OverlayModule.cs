@@ -17,6 +17,7 @@ internal class OverlayModule : IDependencyModule
             .WithSingle<ClassWidgetInitializer>()
             .WithSingle<ClockWidgetInitializer>()
             .WithSingle<DamageWidgetInitializer>()
+            .WithSingle<DamageTakenWidgetInitializer>()
             .WithSingle<MonsterWidgetInitializer>()
             .WithSingle<PlayerHudWidgetInitializer>()
             .WithSingle<SpecializedToolWidgetInitializer>()

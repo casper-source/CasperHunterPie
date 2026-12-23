@@ -27,6 +27,9 @@ public class DevelopmentConfig : ISettings
     [ConfigurationProperty("DEV_MOCK_DAMAGE_WIDGET_STRING", requiresRestart: true, group: CommonConfigurationGroups.MOCKS)]
     public Observable<bool> MockDamageWidget { get; set; } = false;
 
+    [ConfigurationProperty("DEV_MOCK_DAMAGE_TAKEN_WIDGET_STRING", requiresRestart: true, group: CommonConfigurationGroups.MOCKS)]
+    public Observable<bool> MockDamageTakenWidget { get; set; } = false;
+
     [ConfigurationProperty("DEV_MOCK_ABNORMALITY_WIDGET_STRING", requiresRestart: true, group: CommonConfigurationGroups.MOCKS)]
     public Observable<bool> MockAbnormalityWidget { get; set; } = false;
 

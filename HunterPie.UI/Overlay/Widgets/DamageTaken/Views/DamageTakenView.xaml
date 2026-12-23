@@ -1,0 +1,202 @@
+<overlay:Widget x:Class="HunterPie.UI.Overlay.Widgets.DamageTaken.Views.DamageTakenView"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:brushes="clr-namespace:HunterPie.UI.Architecture.Converters.Brushes"
+                xmlns:converters="clr-namespace:HunterPie.UI.Architecture.Converters"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:overlay="clr-namespace:HunterPie.UI.Overlay"
+                xmlns:presentation="clr-namespace:HunterPie.UI.Overlay.Widgets.Damage.Presentation"
+                xmlns:viewModels="clr-namespace:HunterPie.UI.Overlay.Widgets.DamageTaken.ViewModels"
+                Width="300"
+                d:DataContext="{d:DesignInstance viewModels:DamageTakenViewModel}"
+                Style="{DynamicResource Widgets.DamageTaken}"
+                mc:Ignorable="d">
+	<UserControl.Resources>
+		<BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+		<brushes:BrushOpacityConverter x:Key="BrushOpacityConverter" />
+		<converters:ParentSizePercentageConverter x:Key="ParentSizePercentageConverter" />
+		<presentation:PlayerDamageBarGradientBrushConverter x:Key="PlayerDamageBarGradientBrushConverter" />
+		<presentation:PlayerDamageBarCompGradientBrushConverter x:Key="PlayerDamageBarCompGradientBrushConverter" />
+
+		<DataTemplate x:Key="PlayerTemplate"
+		              DataType="{x:Type viewModels:DamageTakenPlayerViewModel}">
+			<Border Height="46"
+			        BorderBrush="{StaticResource Gray}"
+			        BorderThickness="0,1,0,0"
+			        Visibility="{Binding IsVisible, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+				<Grid>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="*" />
+						<RowDefinition Height="Auto" />
+					</Grid.RowDefinitions>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="Auto" />
+					</Grid.ColumnDefinitions>
+
+					<!--  Damage Taken Bar  -->
+					<Grid Grid.Row="0"
+					      Grid.ColumnSpan="2"
+					      HorizontalAlignment="Left"
+					      Opacity=".25">
+						<Grid.Width>
+							<MultiBinding Converter="{StaticResource ParentSizePercentageConverter}">
+								<Binding Path="ActualWidth"
+								         RelativeSource="{RelativeSource AncestorType={x:Type Grid}}" />
+								<Binding Path="DataContext.Bar.Percentage"
+								         RelativeSource="{RelativeSource Self}" />
+							</MultiBinding>
+						</Grid.Width>
+						<Rectangle Fill="{Binding Bar.Color.Value, Mode=OneWay, Converter={StaticResource PlayerDamageBarCompGradientBrushConverter}}" />
+						<Rectangle Fill="{Binding Bar.Color.Value, Mode=OneWay, Converter={StaticResource PlayerDamageBarGradientBrushConverter}}" />
+					</Grid>
+
+					<!--  Name and Health  -->
+					<StackPanel Grid.Row="0"
+					            Grid.Column="0"
+					            Margin="8,0,4,0"
+					            VerticalAlignment="Center">
+						<TextBlock FontFamily="{StaticResource Font.Default}"
+						           FontSize="14"
+						           Foreground="{StaticResource White@50}"
+						           Text="{Binding Name, Mode=OneWay}"
+						           TextTrimming="CharacterEllipsis">
+							<TextBlock.Style>
+								<Style TargetType="TextBlock">
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding Config.ShouldBlurNames.Value}"
+										             Value="True">
+											<Setter Property="Effect">
+												<Setter.Value>
+													<BlurEffect KernelType="Gaussian"
+													            Radius="10" />
+												</Setter.Value>
+											</Setter>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</TextBlock.Style>
+						</TextBlock>
+						<TextBlock FontSize="11"
+						           Foreground="{StaticResource White@400}"
+						           Visibility="{Binding Config.ShouldShowHealth.Value, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+							<TextBlock.Style>
+								<Style TargetType="TextBlock">
+									<Setter Property="Text" Value="HP unavailable" />
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding IsAvailable, Mode=OneWay}"
+										             Value="True">
+											<Setter Property="Text">
+												<Setter.Value>
+													<MultiBinding StringFormat="{}HP {0:F0}/{1:F0}">
+														<Binding Mode="OneWay"
+														         Path="Health" />
+														<Binding Mode="OneWay"
+														         Path="MaxHealth" />
+													</MultiBinding>
+												</Setter.Value>
+											</Setter>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</TextBlock.Style>
+						</TextBlock>
+					</StackPanel>
+
+					<!--  Last Hit and Total  -->
+					<StackPanel Grid.Row="0"
+					            Grid.Column="1"
+					            Margin="0,0,8,0"
+					            VerticalAlignment="Center">
+						<TextBlock HorizontalAlignment="Right"
+						           FontSize="11"
+						           Foreground="{StaticResource White@400}"
+						           Visibility="{Binding Config.ShouldShowLastHit.Value, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+							<Run Text="Last hit" />
+							<Run Text="{Binding LastHit, Mode=OneWay, StringFormat={}{0:N0}, TargetNullValue=—}" />
+						</TextBlock>
+						<TextBlock HorizontalAlignment="Right"
+						           FontSize="14"
+						           FontWeight="Medium"
+						           Foreground="{StaticResource White@50}">
+							<TextBlock.Style>
+								<Style TargetType="TextBlock">
+									<Setter Property="Text" Value="—" />
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding IsAvailable, Mode=OneWay}"
+										             Value="True">
+											<Setter Property="Text" Value="{Binding Total, Mode=OneWay, StringFormat={}{0:N0}}" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</TextBlock.Style>
+						</TextBlock>
+					</StackPanel>
+
+					<!--  Health Bar  -->
+					<Grid Grid.Row="1"
+					      Grid.ColumnSpan="2"
+					      Height="5"
+					      Background="{StaticResource Gray}"
+					      Visibility="{Binding Config.ShouldShowHealthBar.Value, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+						<Rectangle HorizontalAlignment="Left"
+						           Fill="{StaticResource Brushes.Widgets.Player.Health.Default}">
+							<Rectangle.Width>
+								<MultiBinding Converter="{StaticResource ParentSizePercentageConverter}">
+									<Binding Path="ActualWidth"
+									         RelativeSource="{RelativeSource AncestorType={x:Type Grid}}" />
+									<Binding Path="DataContext.HealthPercentage"
+									         RelativeSource="{RelativeSource Self}" />
+								</MultiBinding>
+							</Rectangle.Width>
+						</Rectangle>
+					</Grid>
+				</Grid>
+			</Border>
+		</DataTemplate>
+	</UserControl.Resources>
+	<StackPanel Visibility="{Binding InHuntingZone, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+
+		<!--  Header  -->
+		<Border Padding="8,5"
+		        BorderBrush="{StaticResource Gray}"
+		        BorderThickness="1,1,1,0"
+		        Background="{Binding Source={StaticResource Gray@300}, Converter={StaticResource BrushOpacityConverter}, ConverterParameter={StaticResource Widgets.Background.Opacity}}"
+		        CornerRadius="5,5,0,0">
+			<DockPanel>
+				<TextBlock DockPanel.Dock="Right"
+				           FontSize="13"
+				           Foreground="{StaticResource White@100}"
+				           Visibility="{Binding Config.ShouldShowTotal.Value, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+					<Run Foreground="{StaticResource White@400}">
+						<Run.Style>
+							<Style TargetType="{x:Type Run}">
+								<Setter Property="Text" Value="Known" />
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding IsTotalComplete, Mode=OneWay}"
+									             Value="True">
+										<Setter Property="Text" Value="Team" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</Run.Style>
+					</Run>
+					<Run Text="{Binding Total, Mode=OneWay, StringFormat={}{0:N0}}" />
+				</TextBlock>
+				<TextBlock FontSize="13"
+				           Foreground="{StaticResource White@100}"
+				           Text="Damage taken" />
+			</DockPanel>
+		</Border>
+
+		<!--  Party Members  -->
+		<Border BorderBrush="{StaticResource Gray}"
+		        BorderThickness="1,0,1,1"
+		        Background="{Binding Source={StaticResource Gray@200}, Converter={StaticResource BrushOpacityConverter}, ConverterParameter={StaticResource Widgets.Background.Opacity}}"
+		        CornerRadius="0,0,5,5">
+			<ItemsControl ItemTemplate="{StaticResource PlayerTemplate}"
+			              ItemsSource="{Binding Players, Mode=OneTime}" />
+		</Border>
+	</StackPanel>
+</overlay:Widget>

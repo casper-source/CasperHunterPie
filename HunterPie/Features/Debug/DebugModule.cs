@@ -15,6 +15,7 @@ internal class DebugModule : IDependencyModule
             .WithSingle<ChatWidgetMocker>()
             .WithSingle<ClockWidgetMocker>()
             .WithSingle<DamageWidgetMocker>()
+            .WithSingle<DamageTakenWidgetMocker>()
             .WithSingle<DualBladesWidgetMocker>()
             .WithSingle<InsectGlaiveWidgetMocker>()
             .WithSingle<LongSwordWidgetMocker>()

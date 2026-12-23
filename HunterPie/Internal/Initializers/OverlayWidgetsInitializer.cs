@@ -12,6 +12,8 @@ using HunterPie.UI.Overlay.Widgets.Clock.ViewModels;
 using HunterPie.UI.Overlay.Widgets.Clock.Views;
 using HunterPie.UI.Overlay.Widgets.Damage.View;
 using HunterPie.UI.Overlay.Widgets.Damage.ViewModels;
+using HunterPie.UI.Overlay.Widgets.DamageTaken.ViewModels;
+using HunterPie.UI.Overlay.Widgets.DamageTaken.Views;
 using HunterPie.UI.Overlay.Widgets.Metrics.View;
 using HunterPie.UI.Overlay.Widgets.Metrics.ViewModel;
 using HunterPie.UI.Overlay.Widgets.Monster.ViewModels;
@@ -38,6 +40,7 @@ internal class OverlayWidgetsInitializer(IWidgetProvider widgetProvider) : IInit
         _widgetProvider.Bind<ClassViewModel, ClassView>();
         _widgetProvider.Bind<ClockViewModel, ClockView>();
         _widgetProvider.Bind<MeterViewModelV2, MeterViewV2>();
+        _widgetProvider.Bind<DamageTakenViewModel, DamageTakenView>();
         _widgetProvider.Bind<TelemetricsViewModel, TelemetricsView>();
         _widgetProvider.Bind<MonstersViewModel, MonstersView>();
         _widgetProvider.Bind<PlayerHudViewModel, PlayerHudView>();
