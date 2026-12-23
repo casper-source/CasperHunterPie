@@ -28,14 +28,40 @@
 	</UserControl.Resources>
 	<Grid Visibility="{Binding InHuntingZone, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
 		<Grid.RowDefinitions>
-			<RowDefinition Height="*" />
-			<RowDefinition Height="*" />
 			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+			<RowDefinition Height="*" />
 			<RowDefinition Height="Auto" />
 		</Grid.RowDefinitions>
 
-		<!--  Header  -->
+		<!--  Non-Host AoE Unavailable Badge  -->
 		<Border Grid.Row="0"
+		        Margin="0,0,0,2"
+		        Padding="6,2"
+		        HorizontalAlignment="Right"
+		        BorderBrush="#66E6C57C"
+		        BorderThickness="1"
+		        Background="#FF23262E"
+		        CornerRadius="4">
+			<Border.Style>
+				<Style TargetType="Border">
+					<Setter Property="Visibility" Value="Collapsed" />
+					<Style.Triggers>
+						<DataTrigger Binding="{Binding IsAoEAvailable, Mode=OneWay}"
+						             Value="False">
+							<Setter Property="Visibility" Value="Visible" />
+						</DataTrigger>
+					</Style.Triggers>
+				</Style>
+			</Border.Style>
+			<TextBlock FontSize="10"
+			           FontWeight="SemiBold"
+			           Foreground="#FFE6C57C"
+			           Text="AoE unavailable" />
+		</Border>
+
+		<!--  Header  -->
+		<Border Grid.Row="1"
 		        BorderBrush="{StaticResource Gray}"
 		        BorderThickness="1,1,1,0"
 		        Background="{Binding Source={StaticResource Gray@300}, Converter={StaticResource BrushOpacityConverter}, ConverterParameter={StaticResource Widgets.Background.Opacity}}"
@@ -83,7 +109,7 @@
 		</Border>
 
 		<!--  Party Members  -->
-		<Border Grid.Row="1"
+		<Border Grid.Row="2"
 		        BorderBrush="{StaticResource Gray}"
 		        BorderThickness="1,0,1,1"
 		        Margin="0,0,0,1"
@@ -107,7 +133,7 @@
 		</Border>
 
 		<!--  Pets  -->
-		<local:PetsViewV2 Grid.Row="2"
+		<local:PetsViewV2 Grid.Row="3"
 		                  Margin="0,1"
 		                  DataContext="{Binding Pets, Mode=OneWay}">
 			<local:PetsViewV2.Visibility>
@@ -121,38 +147,5 @@
 			</local:PetsViewV2.Visibility>
 		</local:PetsViewV2>
 
-		<!--  Graph  -->
-		<Border Grid.Row="3"
-		        BorderBrush="{StaticResource Gray}"
-		        BorderThickness="1"
-		        Margin="0,1"
-		        Padding="2"
-		        Background="{Binding Source={StaticResource Gray@300}, Converter={StaticResource BrushOpacityConverter}, ConverterParameter={StaticResource Widgets.Background.Opacity}}"
-		        CornerRadius="5"
-		        Visibility="{Binding Config.ShouldShowPlots.Value, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
-			<wpf:CartesianChart Height="120"
-			                    DataTooltip="{x:Null}"
-			                    DisableAnimations="True"
-			                    Hoverable="False"
-			                    Series="{Binding Series, Mode=OneTime}">
-				<wpf:CartesianChart.AxisY>
-					<wpf:Axis FontFamily="{StaticResource Font.Default}"
-					          LabelFormatter="{Binding DamageFormatter, Mode=OneWay}"
-					          MaxValue="{Binding MaxPlotValue, Mode=OneWay, Converter={StaticResource MultiplyNumberConverter}}"
-					          MinValue="0">
-						<wpf:Axis.Separator>
-							<wpf:Separator Stroke="{StaticResource Gray}"
-							               StrokeDashArray="2"
-							               StrokeThickness="1" />
-						</wpf:Axis.Separator>
-					</wpf:Axis>
-				</wpf:CartesianChart.AxisY>
-				<wpf:CartesianChart.AxisX>
-					<wpf:Axis FontFamily="{StaticResource Font.Default}"
-					          LabelFormatter="{Binding TimeFormatter, Mode=OneTime}"
-					          ShowLabels="False" />
-				</wpf:CartesianChart.AxisX>
-			</wpf:CartesianChart>
-		</Border>
 	</Grid>
 </overlay:Widget>

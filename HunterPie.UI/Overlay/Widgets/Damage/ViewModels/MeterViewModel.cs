@@ -47,6 +47,8 @@ public class MeterViewModel : WidgetViewModel
 
     public bool HasPetsToBeDisplayed { get; set => SetValue(ref field, value); }
 
+    public bool IsAoEAvailable { get; set => SetValue(ref field, value); } = true;
+
     public MeterViewModel(DamageMeterWidgetConfig config) : base(config, "Damage Meter Widget", WidgetType.ClickThrough)
     {
         Config = config;

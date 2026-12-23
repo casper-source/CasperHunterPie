@@ -247,16 +247,17 @@ public class DamageMeterControllerV2 : IContextHandler
 
     private void OnDamageDealt(object? sender, IPartyMember e)
     {
-        if (e.Damage <= 0)
+        if (e.Damage <= 0 && e.AoEDamage <= 0)
             return;
 
         if (!_members.TryGetValue(e, out PartyMemberContext? memberCtx))
             return;
 
-        if (memberCtx.ViewModel.Damage <= 0)
+        if (memberCtx.ViewModel.Damage <= 0 && e.Damage > 0)
             memberCtx.FirstHitAt = _context.Game.TimeElapsed;
 
         memberCtx.ViewModel.Damage = e.Damage;
+        memberCtx.ViewModel.AoEDamage = e.AoEDamage;
     }
 
     private void AddPet(IPartyMember pet)
@@ -316,6 +317,8 @@ public class DamageMeterControllerV2 : IContextHandler
             {
                 Name = member.Name,
                 Damage = member.Damage,
+                AoEDamage = member.AoEDamage,
+                IsAoEAvailable = _viewModel.IsAoEAvailable,
                 Weapon = member.Weapon,
                 Bar = new DamageBarViewModel(playerColor),
                 IsUser = member.IsMyself,
@@ -406,6 +409,10 @@ public class DamageMeterControllerV2 : IContextHandler
 
     private void CalculatePlayerSeries()
     {
+        IPartyMember? self = _members.Keys.FirstOrDefault(m => m.IsMyself);
+        bool isAoEAvailable = self is null || self.Slot == 0;
+        _viewModel.IsAoEAvailable = isAoEAvailable;
+
         double totalDamage = _members.Keys.Sum(it => (double)it.Damage);
         bool shouldDiscardOldPlots = _config.IsOldPlotDiscardingEnabled;
         double plottingWindowSize = _config.PlotSlidingWindowInSeconds.Current;
@@ -420,9 +427,18 @@ public class DamageMeterControllerV2 : IContextHandler
             if (memberCtx.Plots.Values is not ChartValues<ObservablePoint> chartValues)
                 continue;
 
-            memberCtx.ViewModel.Bar.Percentage = totalDamage > 0
+            memberCtx.ViewModel.IsAoEAvailable = isAoEAvailable;
+            memberCtx.ViewModel.AoEDamage = member.AoEDamage;
+
+            double bossPercentage = totalDamage > 0
                 ? member.Damage / totalDamage * 100
                 : 0;
+            memberCtx.ViewModel.Bar.Percentage = bossPercentage;
+
+            double aoePercentage = isAoEAvailable && totalDamage > 0 && member.AoEDamage > 0
+                ? Math.Min(member.AoEDamage / totalDamage * 100, Math.Max(0, 100 - bossPercentage))
+                : 0;
+            memberCtx.ViewModel.AoEBarPercentage = aoePercentage;
 
             if (hasBeenOneSecond)
                 memberCtx.DamageHistory.Add(memberCtx.ViewModel.Damage);

@@ -12,6 +12,7 @@ public abstract class CommonPartyMember : IPartyMember, IEventDispatcher, IDispo
     public abstract string Name { get; protected set; }
     public abstract int MasterRank { get; protected set; }
     public abstract int Damage { get; protected set; }
+    public virtual int AoEDamage { get; protected set; }
     public abstract Weapon Weapon { get; protected set; }
     public abstract int Slot { get; protected set; }
     public abstract bool IsMyself { get; protected set; }

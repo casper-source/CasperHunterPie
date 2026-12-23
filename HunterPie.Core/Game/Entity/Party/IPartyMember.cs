@@ -10,6 +10,7 @@ public interface IPartyMember
     public string Name { get; }
     public int MasterRank { get; }
     public int Damage { get; }
+    public int AoEDamage { get; }
     public Weapon Weapon { get; }
     public int Slot { get; }
     public bool IsMyself { get; }

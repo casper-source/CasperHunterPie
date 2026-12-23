@@ -46,22 +46,36 @@
 				<ColumnDefinition Width="Auto" />
 			</Grid.ColumnDefinitions>
 
-			<!--  Contribution Bar  -->
-			<Grid Grid.Column="0"
-			      Grid.ColumnSpan="4"
-			      HorizontalAlignment="Left"
-			      Opacity=".25">
-				<Grid.Width>
-					<MultiBinding Converter="{StaticResource ParentSizePercentageConverter}">
-						<Binding Path="ActualWidth"
-						         RelativeSource="{RelativeSource AncestorType={x:Type Grid}}" />
-						<Binding Path="DataContext.Bar.Percentage"
-						         RelativeSource="{RelativeSource Self}" />
-					</MultiBinding>
-				</Grid.Width>
-				<Rectangle Fill="{Binding Bar.Color.Value, Mode=OneWay, Converter={StaticResource PlayerDamageBarCompGradientBrushConverter}}" />
-				<Rectangle Fill="{Binding Bar.Color.Value, Mode=OneWay, Converter={StaticResource PlayerDamageBarGradientBrushConverter}}" />
-			</Grid>
+			<!--  Contribution Bar (Option E: Boss + Gold AoE segment)  -->
+			<StackPanel Grid.Column="0"
+			            Grid.ColumnSpan="4"
+			            HorizontalAlignment="Left"
+			            Orientation="Horizontal">
+				<Grid Opacity=".25">
+					<Grid.Width>
+						<MultiBinding Converter="{StaticResource ParentSizePercentageConverter}">
+							<Binding Path="ActualWidth"
+							         RelativeSource="{RelativeSource AncestorType={x:Type Grid}}" />
+							<Binding Path="DataContext.Bar.Percentage"
+							         RelativeSource="{RelativeSource Self}" />
+						</MultiBinding>
+					</Grid.Width>
+					<Rectangle Fill="{Binding Bar.Color.Value, Mode=OneWay, Converter={StaticResource PlayerDamageBarCompGradientBrushConverter}}" />
+					<Rectangle Fill="{Binding Bar.Color.Value, Mode=OneWay, Converter={StaticResource PlayerDamageBarGradientBrushConverter}}" />
+				</Grid>
+				<Rectangle Fill="#FFE6C57C"
+				           Opacity=".38"
+				           Visibility="{Binding IsAoEAvailable, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+					<Rectangle.Width>
+						<MultiBinding Converter="{StaticResource ParentSizePercentageConverter}">
+							<Binding Path="ActualWidth"
+							         RelativeSource="{RelativeSource AncestorType={x:Type Grid}}" />
+							<Binding Path="DataContext.AoEBarPercentage"
+							         RelativeSource="{RelativeSource Self}" />
+						</MultiBinding>
+					</Rectangle.Width>
+				</Rectangle>
+			</StackPanel>
 
 			<!--  Weapon Icon  -->
 			<Image Grid.Column="0"
@@ -281,22 +295,32 @@
 					     Text="/s" />
 				</TextBlock>
 
-				<!--  Total Damage  -->
-				<TextBlock Grid.Row="1"
-				           Grid.Column="1"
-				           Margin="0,0,2,0"
-				           HorizontalAlignment="Right"
-				           VerticalAlignment="Center"
-				           Visibility="{Binding Config.ShouldShowDamage.Value, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
-					<Run FontSize="10"
-					     FontWeight="SemiBold"
-					     Foreground="{StaticResource White@400}"
-					     Text="DMG" />
-					<Run d:Text="100,000"
-					     FontWeight="Medium"
-					     Foreground="{StaticResource White@50}"
-					     Text="{Binding Damage, Mode=OneWay, StringFormat={}{0:N0}}" />
-				</TextBlock>
+				<!--  Total Damage (+AoE when hosting)  -->
+				<StackPanel Grid.Row="1"
+				            Grid.Column="1"
+				            Margin="0,0,2,0"
+				            HorizontalAlignment="Right"
+				            VerticalAlignment="Center"
+				            Orientation="Horizontal"
+				            Visibility="{Binding Config.ShouldShowDamage.Value, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+					<TextBlock VerticalAlignment="Center">
+						<Run FontSize="10"
+						     FontWeight="SemiBold"
+						     Foreground="{StaticResource White@400}"
+						     Text="DMG" />
+						<Run d:Text="100,000"
+						     FontWeight="Medium"
+						     Foreground="{StaticResource White@50}"
+						     Text="{Binding Damage, Mode=OneWay, StringFormat={}{0:N0}}" />
+					</TextBlock>
+					<TextBlock Margin="3,0,0,0"
+					           VerticalAlignment="Center"
+					           FontSize="11"
+					           FontWeight="Medium"
+					           Foreground="#FFE6C57C"
+					           Text="{Binding AoEDamage, Mode=OneWay, StringFormat=+{0:N0}}"
+					           Visibility="{Binding IsAoEAvailable, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}" />
+				</StackPanel>
 			</Grid>
 			<Grid.Style>
 				<Style TargetType="Grid">

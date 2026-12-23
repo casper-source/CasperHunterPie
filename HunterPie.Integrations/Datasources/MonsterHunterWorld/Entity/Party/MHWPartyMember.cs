@@ -11,6 +11,7 @@ namespace HunterPie.Integrations.Datasources.MonsterHunterWorld.Entity.Party;
 public sealed class MHWPartyMember : CommonPartyMember, IUpdatable<MHWPartyMemberData>, IUpdatable<EntityDamageData>
 {
     private int _damage;
+    private int _aoeDamage;
     private Weapon _weapon;
     private bool _anyNonTrivialStatisticalDamage;
 
@@ -24,6 +25,19 @@ public sealed class MHWPartyMember : CommonPartyMember, IUpdatable<MHWPartyMembe
             if (value != _damage)
             {
                 _damage = value;
+                this.Dispatch(_onDamageDealt, this);
+            }
+        }
+    }
+
+    public override int AoEDamage
+    {
+        get => _aoeDamage;
+        protected set
+        {
+            if (value != _aoeDamage)
+            {
+                _aoeDamage = value;
                 this.Dispatch(_onDamageDealt, this);
             }
         }
@@ -59,6 +73,7 @@ public sealed class MHWPartyMember : CommonPartyMember, IUpdatable<MHWPartyMembe
     internal void ResetDamage()
     {
         _damage = 0;
+        _aoeDamage = 0;
         _anyNonTrivialStatisticalDamage = false;
     }
 
@@ -79,9 +94,13 @@ public sealed class MHWPartyMember : CommonPartyMember, IUpdatable<MHWPartyMembe
 
     public void Update(EntityDamageData data)
     {
+        // In World, Hooks.cpp routes small-monster (AoE) hits into ElementalDamage
+        // and large-monster (boss) hits into RawDamage.
+        AoEDamage = (int)data.ElementalDamage;
+
         // If there is only trivial (zero) damage data from player statistics data,
         // we will use EntityDamageData from HunterPie.Native as a fallback.
         if (!_anyNonTrivialStatisticalDamage)
-            Damage = (int)(data.RawDamage + data.ElementalDamage);
+            Damage = (int)data.RawDamage;
     }
 }

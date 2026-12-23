@@ -162,6 +162,10 @@ internal class DamageWidgetMocker : IWidgetMocker
                 return dmg * (1 + multiplier) * critMultiplier;
             }).ToArray();
 
+            double[] nextAoEDamages = new double[4] { 45, 18, 35, 8 }
+            .Select(dmg => dmg * (0.7 + (seeder.NextDouble() * 0.6)))
+            .ToArray();
+
             _totalDamage += (int)nextDamages.Sum();
 
             foreach (PlayerViewModel player in viewModel.Players)
@@ -170,8 +174,14 @@ internal class DamageWidgetMocker : IWidgetMocker
 
                 double lastDps = player.DPS;
                 player.Damage += (int)nextDamages[i - 1];
+                player.AoEDamage += (int)nextAoEDamages[i - 1];
+                player.IsAoEAvailable = viewModel.IsAoEAvailable;
                 player.DPS = player.Damage / viewModel.TimeElapsed;
-                player.Bar.Percentage = player.Damage / (double)Math.Max(1, _totalDamage) * 100;
+                double bossPct = player.Damage / (double)Math.Max(1, _totalDamage) * 100;
+                player.Bar.Percentage = bossPct;
+                player.AoEBarPercentage = viewModel.IsAoEAvailable && _totalDamage > 0
+                    ? Math.Min(player.AoEDamage / (double)_totalDamage * 100, Math.Max(0, 100 - bossPct))
+                    : 0;
                 player.IsIncreasing = lastDps < player.DPS;
 
 

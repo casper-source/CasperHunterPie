@@ -23,6 +23,21 @@ public class PlayerViewModel(DamageMeterWidgetConfig config) : ViewModel
         get;
         set => SetValue(ref field, value);
     }
+    public int AoEDamage
+    {
+        get;
+        set => SetValue(ref field, value);
+    }
+    public double AoEBarPercentage
+    {
+        get;
+        set => SetValue(ref field, value);
+    }
+    public bool IsAoEAvailable
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
     public double DPS
     {
         get;

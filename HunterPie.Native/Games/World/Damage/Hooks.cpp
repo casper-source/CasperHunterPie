@@ -29,8 +29,7 @@ namespace Games::World::Damage::Hooks
 
         LOG("Hit monster id: %d; damage: %d; atkId: %d", target->id, damage, attackId);
 
-        // Only count in Large Monsters.
-        if (!Utils::IsLargeMonster(target->id)) return;
+        bool isLargeMonster = Utils::IsLargeMonster(target->id);
 
         auto entity = Entity{
             0,     // We use 0 to indicate local player here.
@@ -40,9 +39,9 @@ namespace Games::World::Damage::Hooks
         auto entityData = EntityDamageData{
             reinterpret_cast<intptr_t>(target),
             entity,
-            static_cast<float>(damage),
-            // We cannot distinguish between raw / elemental here.
-            0,
+            // Large monster (boss) damage goes into rawDamage; small monster (AoE/cleave) goes into elementalDamage.
+            isLargeMonster ? static_cast<float>(damage) : 0.0f,
+            isLargeMonster ? 0.0f : static_cast<float>(damage),
         };
 
         HunterPie::Core::Damage::DamageTrackManager::GetInstance()->UpdateDamage(entityData);
