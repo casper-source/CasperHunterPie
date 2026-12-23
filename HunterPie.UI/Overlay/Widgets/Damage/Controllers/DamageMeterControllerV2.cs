@@ -115,13 +115,7 @@ public class DamageMeterControllerV2 : IContextHandler
         () =>
         {
             bool shouldHideOthers = _config.ShowOnlySelf.Value;
-            _members.Values.ForEach(it =>
-            {
-                it.ViewModel.IsVisible = it.ViewModel.IsUser || !shouldHideOthers;
-                it.Plots.Visibility = it.ViewModel.IsVisible
-                    ? Visibility.Visible
-                    : Visibility.Collapsed;
-            });
+            _members.Values.ForEach(it => it.ViewModel.IsVisible = it.ViewModel.IsUser || !shouldHideOthers);
         });
 
     private void OnPlotSlidingWindowChange(object? sender, PropertyChangedEventArgs e)
@@ -330,8 +324,7 @@ public class DamageMeterControllerV2 : IContextHandler
             },
             Plots = BuildPlayerPlots(
                 name: member.Name,
-                color: playerColor,
-                isVisible: isVisible
+                color: playerColor
             ),
             JoinedAt = _context.Game.TimeElapsed,
             FirstHitAt = member.Damage > 0
@@ -517,7 +510,7 @@ public class DamageMeterControllerV2 : IContextHandler
         return new ObservablePoint(_viewModel.TimeElapsed, damage);
     }
 
-    private Series BuildPlayerPlots(string name, string color, bool isVisible)
+    private static Series BuildPlayerPlots(string name, string color)
     {
         ChartValues<ObservablePoint> points = new();
 
@@ -538,12 +531,8 @@ public class DamageMeterControllerV2 : IContextHandler
             LineSmoothness = 0,
         };
 
-        _viewModel.Series.Add(series);
-
-        // Set Visibility AFTER adding to chart to avoid NullReferenceException in LiveCharts
-        if (!isVisible)
-            series.Visibility = Visibility.Collapsed;
-
+        // The graph is not displayed, and LiveCharts throws when a series that was never drawn
+        // is removed or hidden, so the series is not added to the chart.
         return series;
     }
 }

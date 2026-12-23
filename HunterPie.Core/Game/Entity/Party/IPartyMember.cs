@@ -1,4 +1,5 @@
 ﻿using HunterPie.Core.Game.Entity.Player;
+using HunterPie.Core.Game.Entity.Player.Vitals;
 using HunterPie.Core.Game.Enums;
 using System;
 
@@ -16,6 +17,7 @@ public interface IPartyMember
     public bool IsMyself { get; }
     public MemberType Type { get; }
     public IPlayerStatus? Status { get; }
+    public IHealthComponent? Health { get; }
 
     public event EventHandler<IPartyMember> OnDamageDealt;
     public event EventHandler<IPartyMember> OnWeaponChange;

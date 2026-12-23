@@ -1,9 +1,12 @@
 using HunterPie.Core.Domain.Interfaces;
 using HunterPie.Core.Extensions;
 using HunterPie.Core.Game.Entity.Player;
+using HunterPie.Core.Game.Entity.Player.Vitals;
 using HunterPie.Core.Game.Enums;
 using HunterPie.Core.Native.IPC.Models.Common;
+using HunterPie.Integrations.Datasources.Common.Definition;
 using HunterPie.Integrations.Datasources.Common.Entity.Party;
+using HunterPie.Integrations.Datasources.Common.Entity.Player.Vitals;
 using HunterPie.Integrations.Datasources.MonsterHunterWorld.Definitions;
 
 namespace HunterPie.Integrations.Datasources.MonsterHunterWorld.Entity.Party;
@@ -14,6 +17,7 @@ public sealed class MHWPartyMember : CommonPartyMember, IUpdatable<MHWPartyMembe
     private int _aoeDamage;
     private Weapon _weapon;
     private bool _anyNonTrivialStatisticalDamage;
+    private readonly HealthComponent _health = new();
 
     public override string Name { get; protected set; } = string.Empty;
 
@@ -69,6 +73,16 @@ public sealed class MHWPartyMember : CommonPartyMember, IUpdatable<MHWPartyMembe
     public override int MasterRank { get; protected set; }
 
     public override IPlayerStatus? Status => null;
+
+    public override IHealthComponent? Health => _health;
+
+    internal void UpdateHealth(HealthData data) => _health.Update(data);
+
+    public override void Dispose()
+    {
+        _health.Dispose();
+        base.Dispose();
+    }
 
     internal void ResetDamage()
     {

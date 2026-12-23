@@ -56,6 +56,13 @@ public sealed class MHWPlayer : CommonPlayer
     private Weapon _weaponId = WeaponType.None;
     private readonly Dictionary<string, IAbnormality> _abnormalities = new();
     private readonly MHWParty _party = new();
+    private nint _localPlayerHealthPtr;
+    private static readonly string[] PartyHpOffsetKeys =
+    {
+        "PARTY_HP_1_OFFSETS",
+        "PARTY_HP_2_OFFSETS",
+        "PARTY_HP_3_OFFSETS",
+    };
     private IWeapon _weapon;
     private int _highRank;
     private int _masterRank;
@@ -267,6 +274,8 @@ public sealed class MHWPlayer : CommonPlayer
             offsets: AddressMap.Get<int[]>("PLAYER_BASIC_INFORMATION_OFFSETS")
         );
 
+        _localPlayerHealthPtr = basicPlayerDataPtr;
+
         MHWHudStructure hudStructure = await Memory.ReadAsync<MHWHudStructure>(basicPlayerDataPtr);
 
         MHWHealingStructure totalHealing = (await Memory.ReadAsync<MHWHealingStructure>(hudStructure.HealingArrayPointer + 0xEBB0, 4))
@@ -356,25 +365,18 @@ public sealed class MHWPlayer : CommonPlayer
 
         if (partySize is 0)
         {
-            _party.ClearExcept(0);
-            _localPlayerAddress = 0;
-            _party.Update(0, new MHWPartyMemberData
-            {
-                Name = Name,
-                Weapon = _weaponId,
-                Damage = 0,
-                Slot = 0,
-                IsMyself = true,
-                MasterRank = MasterRank
-            });
-
+            SetSoloParty();
             return;
         }
 
-        _party.Remove(0);
+        // Expeditions have no quest, but the session can still report a party size
+        bool isExpedition = quest.Id <= 0 && InHuntingZone;
 
-        if (quest.State.IsQuestOver() || quest.Id <= 0)
+        if (!isExpedition && (quest.State.IsQuestOver() || quest.Id <= 0))
+        {
+            _party.Remove(0);
             return;
+        }
 
         nint partyInformationPtr = await Memory.ReadAsync(
             address: AddressMap.GetAbsolute("PARTY_ADDRESS"),
@@ -387,6 +389,18 @@ public sealed class MHWPlayer : CommonPlayer
         );
 
         MHWPartyMemberStructure[] partyMembers = await Memory.ReadAsync<MHWPartyMemberStructure>(partyInformationPtr, 4);
+        string[] names = new string[partyMembers.Length];
+        for (int i = 0; i < partyMembers.Length; i++)
+            names[i] = await Memory.ReadAsync(partyMembers[i].Address + 0x49, 32);
+
+        // The local player must always be listed, even if the party list is not filled in expeditions
+        if (isExpedition && !names.Any(it => !string.IsNullOrEmpty(it) && it == Name))
+        {
+            SetSoloParty();
+            return;
+        }
+
+        _party.Remove(0);
 
         nint localPlayerReference = 0;
         int index = -1;
@@ -394,7 +408,7 @@ public sealed class MHWPlayer : CommonPlayer
         {
             index++;
 
-            string name = await Memory.ReadAsync(partyMember.Address + 0x49, 32);
+            string name = names[index];
 
             bool isInParty = !string.IsNullOrEmpty(name);
 
@@ -415,7 +429,8 @@ public sealed class MHWPlayer : CommonPlayer
             {
                 Name = name,
                 Weapon = isLocalPlayer ? _weaponId : (WeaponType)await Memory.ReadAsync<byte>(partyMember.Address + 0x7C),
-                Damage = await Memory.ReadAsync<int>(damageInformation + (index * 0x2A0)),
+                // The game only keeps the damage table during quests, it can be outdated in expeditions
+                Damage = isExpedition ? 0 : await Memory.ReadAsync<int>(damageInformation + (index * 0x2A0)),
                 Slot = index,
                 IsMyself = isLocalPlayer,
                 MasterRank = levels.MasterRank
@@ -425,6 +440,70 @@ public sealed class MHWPlayer : CommonPlayer
         }
 
         _localPlayerAddress = localPlayerReference;
+    }
+
+    private void SetSoloParty()
+    {
+        _party.ClearExcept(0);
+        _localPlayerAddress = 0;
+        _party.Update(0, new MHWPartyMemberData
+        {
+            Name = Name,
+            Weapon = _weaponId,
+            Damage = 0,
+            Slot = 0,
+            IsMyself = true,
+            MasterRank = MasterRank
+        });
+    }
+
+    [ScannableMethod]
+    internal async Task GetPartyHealthData()
+    {
+        if (!InHuntingZone)
+            return;
+
+        MHWPartyMember[] teammates = _party.Members
+            .OfType<MHWPartyMember>()
+            .Where(m => !m.IsMyself)
+            .OrderBy(m => m.Slot)
+            .ToArray();
+
+        if (teammates.Length == 0)
+            return;
+
+        nint hudBase = AddressMap.GetAbsolute("HUD_MENU_ADDRESS");
+        var seen = new HashSet<nint>();
+        if (_localPlayerHealthPtr != 0)
+            seen.Add(_localPlayerHealthPtr);
+
+        int teammateIndex = 0;
+        foreach (string key in PartyHpOffsetKeys)
+        {
+            if (teammateIndex >= teammates.Length)
+                break;
+
+            int[] offsets = AddressMap.GetOffsets(key);
+            if (offsets.Length == 0)
+                continue;
+
+            nint hpPtr = await Memory.ReadAsync(hudBase, offsets);
+            if (hpPtr == 0 || !seen.Add(hpPtr))
+                continue;
+
+            float maxHealth = await Memory.ReadAsync<float>(hpPtr + 0x60);
+            float health = await Memory.ReadAsync<float>(hpPtr + 0x64);
+
+            if (maxHealth <= 0 || maxHealth > 500 || health < 0 || health > maxHealth + 1)
+                continue;
+
+            teammates[teammateIndex].UpdateHealth(new HealthData
+            {
+                MaxHealth = maxHealth,
+                Health = health,
+            });
+            teammateIndex++;
+        }
     }
 
     [ScannableMethod]
