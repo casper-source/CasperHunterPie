@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kinsect extract colour of each monster part. Source: https://mhworld.kiranico.com, "Extract Color" -->
+<!-- Attack = red, Speed = white, Defense = orange, Heal = green -->
+<KinsectExtracts>
+    <Monster Id="0" Name="Anjanath" Attack="Head" Speed="Legs" Defense="Body, Tail" />
+    <Monster Id="1" Name="Rathalos" Attack="Head" Speed="Wings" Defense="Body, Legs" Heal="Tail" />
+    <Monster Id="4" Name="Zorah Magdaros" Attack="Head, Chest, Forelegs, Exhaust Organs, Weak Shell" Speed="Hindlegs, Tail" Defense="Body, Shell" />
+    <Monster Id="7" Name="Great Jagras" Attack="Head" Speed="Forelegs, Legs" Defense="Body" Heal="Tail" />
+    <Monster Id="9" Name="Rathian" Attack="Head" Speed="Wings" Defense="Body, Legs" Heal="Tail" />
+    <Monster Id="10" Name="Pink Rathian" Attack="Head" Speed="Wings" Defense="Body, Legs" Heal="Tail" />
+    <Monster Id="11" Name="Azure Rathalos" Attack="Head" Speed="Wings" Defense="Body, Legs" Heal="Tail" />
+    <Monster Id="12" Name="Diablos" Attack="Head, Tail" Speed="Legs" Defense="Body, Wings" />
+    <Monster Id="13" Name="Black Diablos" Attack="Head, Tail" Speed="Legs" Defense="Body, Wings" />
+    <Monster Id="14" Name="Kirin" Attack="Head" Speed="Lower Body" Defense="Upper Body" />
+    <Monster Id="15" Name="Behemoth" Attack="Arms" Speed="Legs" Defense="Horns, Head, Tail" Heal="Body" />
+    <Monster Id="16" Name="Kushala Daora" Attack="Head" Speed="Wings" Defense="Body, Legs" Heal="Tail" />
+    <Monster Id="17" Name="Lunastra" Attack="Head" Speed="Legs, Wings" Defense="Body, Tail" />
+    <Monster Id="18" Name="Teostra" Attack="Head" Speed="Forelegs, Hindlegs, Wings" Defense="Body, Tail" />
+    <Monster Id="19" Name="Lavasioth" Attack="Head, Tail" Speed="Feet" Defense="Back, Body" />
+    <Monster Id="20" Name="Deviljho" Attack="Head, Body" Speed="Legs" Defense="Chest, Lower Body, Arms" Heal="Tail" />
+    <Monster Id="21" Name="Barroth" Attack="Head" Speed="Legs" Defense="Body, Forearms" Heal="Tail" />
+    <Monster Id="22" Name="Uragaan" Attack="Head, Neck" Speed="Legs" Defense="Body, Forearms" Heal="Tail" />
+    <Monster Id="23" Name="Leshen" Attack="Head" Speed="Arms, Legs" Defense="Body" />
+    <Monster Id="24" Name="Pukei-Pukei" Attack="Head" Speed="Wings" Defense="Body, Legs" Heal="Tail" />
+    <Monster Id="25" Name="Nergigante" Attack="Head, Forelegs" Speed="Wings" Defense="Horns, Body, Hindlegs" Heal="Tail" />
+    <Monster Id="26" Name="Xeno'jiiva" Attack="Head, Chest" Speed="Forelegs, Wings" Defense="Neck, Body, Hindlegs" Heal="Tail" />
+    <Monster Id="27" Name="Kulu-Ya-Ku" Attack="Head, Forearms, Tail" Speed="Body" Defense="Rock" />
+    <Monster Id="28" Name="Tzitzi-Ya-Ku" Attack="Antennae, Forearms" Speed="Body" Defense="Head, Tail" />
+    <Monster Id="29" Name="Jyuratodus" Attack="Head, Left Leg (Mud)" Speed="Head (Mud), Body, Right Leg, Tail" Defense="Left Leg, Tail (Mud)" />
+    <Monster Id="30" Name="Tobi-Kadachi" Attack="Head, Back, Tail" Speed="Forelegs, Hindlegs" Defense="Body" />
+    <Monster Id="31" Name="Paolumu" Attack="Head, Neck Pouch" Speed="Legs, Wings" Defense="Body, Tail" />
+    <Monster Id="32" Name="Legiana" Attack="Head" Speed="Wings" Defense="Body, Legs" Heal="Tail" />
+    <Monster Id="33" Name="Great Girros" Attack="Head" Speed="Forearms, Legs" Defense="Body" Heal="Tail" />
+    <Monster Id="34" Name="Odogaron" Attack="Head, Forearms" Speed="Legs" Defense="Body, Tail" />
+    <Monster Id="35" Name="Radobaan" Attack="Head, Jaw" Speed="Legs, Bones" Defense="Body, Tail, Back" />
+    <Monster Id="36" Name="Vaal Hazak" Attack="Head" Speed="Forelegs, Wings" Defense="Chest, Body, Hindlegs" Heal="Tail" />
+    <Monster Id="37" Name="Dodogama" Attack="Head" Speed="Forelegs, Legs" Defense="Body" Heal="Tail" />
+    <Monster Id="38" Name="Kulve Taroth" Attack="Horns" Speed="Legs, Arms (Gold)" Defense="Chest, Body, Tail, Mane (Gold), Legs (Gold)" />
+    <Monster Id="39" Name="Bazelgeuse" Attack="Head, Tail" Speed="Legs, Wings" Defense="Body" />
+    <Monster Id="51" Name="Ancient Leshen" Attack="Head" Speed="Arms, Legs" Defense="Body" />
+    <Monster Id="61" Name="Tigrex" Attack="Head" Speed="Forelegs" Defense="Body, Hindlegs" Heal="Tail" />
+    <Monster Id="62" Name="Nargacuga" Attack="Head" Speed="Wings, Legs" Defense="Body, Tail" />
+    <Monster Id="63" Name="Barioth" Attack="Head" Speed="Forelegs" Defense="Body, Hindlegs" Heal="Tail" />
+    <Monster Id="64" Name="Savage Deviljho" Attack="Head, Neck" Speed="Legs" Defense="Chest, Back, Forelegs" Heal="Tail" />
+    <Monster Id="65" Name="Brachydios" Attack="Head, Arms" Speed="Legs" Defense="Body, Tail" />
+    <Monster Id="66" Name="Glavenus" Attack="Head, Tail" Speed="Legs" Defense="Back, Body" Heal="Forelegs" />
+    <Monster Id="67" Name="Acidic Glavenus" Attack="Head, Tail" Speed="Legs" Defense="Back, Body" Heal="Forelegs" />
+    <Monster Id="68" Name="Fulgur Anjanath" Attack="Head" Speed="Legs" Defense="Torso, Tail" />
+    <Monster Id="69" Name="Coral Pukei-Pukei" Attack="Head, Tail" Speed="Wings" Defense="Body, Legs" />
+    <Monster Id="70" Name="Ruiner Nergigante" Attack="Head, Forelegs" Speed="Wings" Defense="Horns, Body, Hindlegs" Heal="Tail" />
+    <Monster Id="71" Name="Viper Tobi-Kadachi" Attack="Head" Speed="Forelegs, Hindlegs" Defense="Tail" Heal="Body, Back" />
+    <Monster Id="72" Name="Nightshade Paolumu" Attack="Head, Neck Pouch" Speed="Legs, Wings" Defense="Body, Tail" />
+    <Monster Id="73" Name="Shrieking Legiana" Attack="Head" Speed="Wings" Defense="Body, Legs" Heal="Tail" />
+    <Monster Id="74" Name="Ebony Odogaron" Attack="Head, Forelegs" Speed="Hindlegs" Defense="Body, Tail" />
+    <Monster Id="75" Name="Blackveil Vaal Hazak" Attack="Head" Speed="Forelegs, Wings" Defense="Chest, Body, Hindlegs, Spore Sac" Heal="Tail" />
+    <Monster Id="76" Name="Seething Bazelgeuse" Attack="Head, Tail" Speed="Legs, Wings" Defense="Body" />
+    <Monster Id="77" Name="Beotodus" Attack="Head" Speed="Legs, Tail" Defense="Body" />
+    <Monster Id="78" Name="Banbaro" Attack="Head" Speed="Legs" Defense="Tail" Heal="Body" />
+    <Monster Id="79" Name="Velkhana" Attack="Head, Tail" Speed="Wings, Forelegs" Defense="Torso, Hindlegs" />
+    <Monster Id="80" Name="Namielle" Attack="Head" Speed="Hindlegs, Wings" Defense="Body, Forelegs" Heal="Tail" />
+    <Monster Id="81" Name="Shara Ishvalda" Attack="Rock Shell, Head, Wings" Speed="Rock Hindlegs, Forelegs" Defense="Rock Lower Body, Torso, Tail" />
+    <Monster Id="87" Name="Alatreon" Attack="Head" Speed="Wings, Arms" Defense="Body, Legs, Tail" />
+    <Monster Id="88" Name="Gold Rathian" Attack="Head" Speed="Wings" Defense="Body, Legs" Heal="Tail" />
+    <Monster Id="89" Name="Silver Rathalos" Attack="Head" Speed="Wings" Defense="Body, Legs" Heal="Tail" />
+    <Monster Id="90" Name="Yian Garuga" Attack="Head/Neck" Speed="Legs, Wings" Defense="Body, Tail" />
+    <Monster Id="91" Name="Rajang" Attack="Head, Forelegs" Speed="Hindlegs" Defense="Body, Tail" />
+    <Monster Id="92" Name="Furious Rajang" Attack="Head" Speed="Hindlegs" Defense="Body, Forelegs, Tail" />
+    <Monster Id="93" Name="Brute Tigrex" Attack="Head" Speed="Forelegs" Defense="Body, Hindlegs" Heal="Tail" />
+    <Monster Id="94" Name="Zinogre" Attack="Head, Forelegs" Speed="Tail" Defense="Chest, Back, Hindlegs" />
+    <Monster Id="95" Name="Stygian Zinogre" Attack="Head, Forelegs" Speed="Tail" Defense="Chest, Back, Hindlegs" />
+    <Monster Id="96" Name="Raging Brachydios" Attack="Horn, Arms, Tail Tip" Speed="Legs" Defense="Head, Body, Tail" />
+    <Monster Id="97" Name="Safi'jiiva" Attack="Head, Neck, Chest" Speed="Forelegs, Wings" Defense="Body, Hindlegs" Heal="Tail" />
+    <Monster Id="99" Name="Scarred Yian Garuga" Attack="Head/Neck" Speed="Legs, Wings" Defense="Body, Tail" />
+    <Monster Id="100" Name="Frostfang Barioth" Attack="Head" Speed="Forelegs" Defense="Body, Hindlegs" Heal="Tail" />
+    <Monster Id="101" Name="Fatalis" Attack="Head, Neck" Speed="Hindlegs, Wings" Defense="Chest, Back, Forelegs" Heal="Tail" />
+</KinsectExtracts>

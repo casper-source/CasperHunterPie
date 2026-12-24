@@ -51,6 +51,9 @@ public class DevelopmentConfig : ISettings
     [ConfigurationProperty("DEV_MOCK_INSECT_GLAIVE_WIDGET_STRING", requiresRestart: true, group: CommonConfigurationGroups.MOCKS)]
     public Observable<bool> MockInsectGlaiveWidget { get; set; } = false;
 
+    [ConfigurationProperty("DEV_MOCK_KINSECT_EXTRACTS_WIDGET_STRING", requiresRestart: true, group: CommonConfigurationGroups.MOCKS)]
+    public Observable<bool> MockKinsectExtractsWidget { get; set; } = false;
+
     [ConfigurationProperty("DEV_MOCK_CHARGE_BLADE_WIDGET_STRING", requiresRestart: true, group: CommonConfigurationGroups.MOCKS)]
     public Observable<bool> MockChargeBladeWidget { get; set; } = false;
 

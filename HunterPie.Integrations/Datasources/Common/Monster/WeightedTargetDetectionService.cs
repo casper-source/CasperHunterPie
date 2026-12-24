@@ -98,6 +98,10 @@ internal class WeightedTargetDetectionService(
     {
         e.OnHealthChange -= OnMonsterHealthChange;
         e.PositionChange -= OnMonsterPositionChange;
+
+        // Otherwise a monster that left could stay as the target
+        _inferenceParams.TryRemove(e, out _);
+        InferNextTarget();
     }
 
     private void OnMonsterHealthChange(object? sender, EventArgs e)

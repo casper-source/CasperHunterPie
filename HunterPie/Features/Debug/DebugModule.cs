@@ -18,6 +18,7 @@ internal class DebugModule : IDependencyModule
             .WithSingle<DamageTakenWidgetMocker>()
             .WithSingle<DualBladesWidgetMocker>()
             .WithSingle<InsectGlaiveWidgetMocker>()
+            .WithSingle<KinsectExtractsWidgetMocker>()
             .WithSingle<LongSwordWidgetMocker>()
             .WithSingle<MonsterWidgetMocker>()
             .WithSingle<PlayerHudWidgetMocker>()

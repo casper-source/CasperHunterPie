@@ -21,6 +21,12 @@ internal static class CasperStrings
         ("DAMAGE_TAKEN_SHOW_LAST_HIT_STRING", "Show last hit", "If enabled, the damage of the last hit each player took will be shown."),
         ("DAMAGE_TAKEN_MINIMUM_HIT_STRING", "Smallest last hit", "Health drops smaller than this are not shown as the last hit, which filters out poison and similar effects. They still count towards the total."),
         ("DEV_MOCK_DAMAGE_TAKEN_WIDGET_STRING", "Developer: Mock Damage Taken widget", "DO NOT ENABLE IF YOU DO NOT KNOW WHAT YOU ARE DOING."),
+        ("KINSECT_EXTRACTS_WIDGET_STRING", "Kinsect Extracts Widget", "Kinsect Extracts Widget configurations"),
+        ("KINSECT_EXTRACTS_ONLY_WITH_TARGET_STRING", "Show only while fighting a monster", "If enabled, the widget will be hidden while there is no target monster."),
+        ("KINSECT_EXTRACTS_SHOW_MONSTER_NAME_STRING", "Show monster name", "If enabled, the name of the monster the parts belong to will be shown at the top."),
+        ("KINSECT_EXTRACTS_SHOW_HEAL_STRING", "Show green extract", "If enabled, monsters with a green (healing) extract will have a fourth row for it."),
+        ("KINSECT_EXTRACTS_HIGHLIGHT_TRIPLE_STRING", "Highlight triple buff", "If enabled, the timers turn gold and a Triple badge is shown while the red, white and orange buffs are all active."),
+        ("DEV_MOCK_KINSECT_EXTRACTS_WIDGET_STRING", "Developer: Mock Kinsect Extracts widget", "DO NOT ENABLE IF YOU DO NOT KNOW WHAT YOU ARE DOING."),
     };
 
     public static void AddTo(XmlDocument document)

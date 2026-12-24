@@ -201,6 +201,8 @@
            TargetType="{x:Type UserControl}" />
     <Style x:Key="Widgets.DamageTaken"
            TargetType="{x:Type UserControl}" />
+    <Style x:Key="Widgets.KinsectExtracts"
+           TargetType="{x:Type UserControl}" />
     <Style x:Key="Widgets.AbnormalityTray"
            TargetType="{x:Type UserControl}" />
     <Style x:Key="Widgets.Activities"

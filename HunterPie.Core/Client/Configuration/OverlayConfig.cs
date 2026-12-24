@@ -14,6 +14,7 @@ public class OverlayConfig : ISettings
     public virtual AbnormalityTrayConfig AbnormalityTray { get; set; } = new();
     public virtual DamageMeterWidgetConfig DamageMeterWidget { get; set; } = new();
     public virtual DamageTakenWidgetConfig DamageTakenWidget { get; set; } = new();
+    public virtual KinsectExtractsWidgetConfig KinsectExtractsWidget { get; set; } = new();
     public virtual TelemetricsWidgetConfig DebugWidget { get; set; } = new();
     public virtual WirebugWidgetConfig WirebugWidget { get; set; } = new();
     public virtual ActivitiesWidgetConfig ActivitiesWidget { get; set; } = new();
